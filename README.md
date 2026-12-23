@@ -4,9 +4,15 @@ App rutin harian anak-anak dari Subuh sampai tidur. Setiap ✅ menggerakkan wata
 
 Setiap ✅ memberi 10 bintang. Bintang menaikkan level (10 level, 5 pulau) dan membuka topi untuk watak.
 
+- **Hari berturut-turut:** setiap 7 hari penuh memberi 100 bintang bonus.
+- **Hadiah besar:** ibu bapa tetapkan harga dalam bintang. Menebus tidak menurunkan level.
+- **Permainan:** tangkap bintang, padan gambar, kira buah, susun hijaiyah. Tahap ikut umur.
+- **Waktu solat:** waktu JAKIM melalui [waktusolat.app](https://waktusolat.app), disimpan sebulan untuk kegunaan tanpa internet.
+
 Tiada proses build. Untuk cuba di komputer: `python3 -m http.server`, kemudian buka `http://localhost:8000`.
 
 - `index.html`, `style.css`, `app.js`: paparan dan data
+- `zon.js`: zon waktu solat JAKIM
 - `world.js`, `models.js`: pulau dan model 3D (three.js dalam `vendor/`)
 - `art/`, `icons/`: gambar yang dijana daripada model 3D dengan `node tools/render-art.js`
 - `manifest.webmanifest`, `sw.js`: PWA. Naikkan versi `CACHE` dalam `sw.js` setiap kali fail berubah.
@@ -17,4 +23,4 @@ Settings → Pages → Deploy from a branch → `main`, `/ (root)` → Save.
 
 ## Data
 
-Di GitHub Pages, nama, gambar dan rekod anak disimpan dalam pelayar peranti itu sahaja (localStorage). Tiada data dihantar ke repo atau pelayan, dan tiada penyegerakan antara peranti.
+Di GitHub Pages, nama, gambar dan rekod anak disimpan dalam pelayar peranti itu sahaja (localStorage). Hanya kod zon waktu solat dihantar ke waktusolat.app. Tiada data anak dihantar ke repo atau pelayan, dan tiada penyegerakan antara peranti.

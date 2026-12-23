@@ -5,7 +5,7 @@ import * as T from '../vendor/three.module.min.js';
 import { ART } from '../models.js';
 import { create } from '../world.js';
 const R = new T.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true }); R.setSize(512, 512); R.toneMapping = T.NeutralToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
-const flat = new Set(['bintang', 'kucing', 'arnab', 'beruang', 'penguin', 'katak', 'pagi', 'petang', 'malam', 'tidur', 'baju', 'game', 'kunci', 'gigi', 'pensil', 'coklat', 'topi-reben', 'lencana-0', 'lencana-1', 'lencana-2', 'lencana-3', 'lencana-4', 'lencana-tutup']);
+const flat = new Set(['bintang', 'kucing', 'arnab', 'beruang', 'penguin', 'katak', 'pagi', 'petang', 'malam', 'tidur', 'baju', 'game', 'kunci', 'gigi', 'pensil', 'coklat', 'topi-reben', 'lencana-0', 'lencana-1', 'lencana-2', 'lencana-3', 'lencana-4', 'lencana-tutup', 'api', 'roda', 'basikal', 'epal', 'oren', 'strawberi', 'pisang', 'kad', 'topi-antena']);
 window.names = Object.keys(ART);
 window.shot = (n, size = 192, pad = 1.06) => {
   const s = new T.Scene(), g = new T.Group(), o = ART[n](), f = flat.has(n); g.add(o); g.rotation.set(f ? .12 : n == 'buku' ? .75 : .42, f ? -.28 : -.55, 0); s.add(g);

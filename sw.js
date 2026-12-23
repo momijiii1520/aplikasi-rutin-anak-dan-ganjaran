@@ -1,7 +1,7 @@
 // Halaman: internet dahulu. Fail lain: simpanan dahulu, dikemas kini di belakang tabir. Naikkan versi CACHE bila fail berubah.
-const CACHE = 'rutin-anak-v2';
-const FILES = ['./', 'style.css', 'app.js', 'world.js', 'models.js', 'vendor/three.module.min.js', 'vendor/three.core.min.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
-  ...('aiskrim arnab baju beg beruang bintang buku coklat game gigi hadiah katak katil kucing kunci lencana-0 lencana-1 lencana-2 lencana-3 lencana-4 lencana-tutup mainan makan malam mandi pagi penguin pensil petang peti peti-buka pulau-0 pulau-1 pulau-2 pulau-3 pulau-4 solat taman tidur topi-koboi topi-mahkota topi-parti topi-reben tv').split(' ').map(n => `art/${n}.webp`)];
+const CACHE = 'rutin-anak-v3';
+const FILES = ['./', 'style.css', 'zon.js', 'app.js', 'world.js', 'models.js', 'vendor/three.module.min.js', 'vendor/three.core.min.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
+  ...('aiskrim api arnab baju basikal beg beruang bintang buku coklat epal game gigi hadiah kad katak katil kek kucing kunci lencana-0 lencana-1 lencana-2 lencana-3 lencana-4 lencana-tutup mainan makan malam mandi oren pagi penguin pensil petang peti peti-buka pisang pulau-0 pulau-1 pulau-2 pulau-3 pulau-4 roda solat strawberi taman tidur topi-antena topi-koboi topi-mahkota topi-parti topi-reben tv').split(' ').map(n => `art/${n}.webp`)];
 const FONTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', e => {
