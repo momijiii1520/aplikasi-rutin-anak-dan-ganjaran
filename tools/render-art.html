@@ -1,0 +1,23 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Render art</title>
+<script type="module">
+// Jana gambar dalam art/. Lihat tools/render-art.js.
+import * as T from '../vendor/three.module.min.js';
+import { ART } from '../models.js';
+import { create } from '../world.js';
+const R = new T.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true }); R.setSize(512, 512); R.toneMapping = T.NeutralToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
+const flat = new Set(['bintang', 'kucing', 'arnab', 'beruang', 'penguin', 'katak', 'pagi', 'petang', 'malam', 'tidur', 'baju', 'game', 'kunci', 'gigi', 'pensil', 'coklat', 'topi-reben', 'lencana-0', 'lencana-1', 'lencana-2', 'lencana-3', 'lencana-4', 'lencana-tutup']);
+window.names = Object.keys(ART);
+window.shot = (n, size = 192, pad = 1.06) => {
+  const s = new T.Scene(), g = new T.Group(), o = ART[n](), f = flat.has(n); g.add(o); g.rotation.set(f ? .12 : n == 'buku' ? .75 : .42, f ? -.28 : -.55, 0); s.add(g);
+  s.add(new T.HemisphereLight('#fff', '#c8a8bc', 2.3)); const k = new T.DirectionalLight('#fff3dc', 2.7); k.position.set(-3, 5, 5); k.castShadow = true; k.shadow.mapSize.set(1024, 1024); k.shadow.radius = 4; k.shadow.normalBias = .03; Object.assign(k.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 }); const r = new T.DirectionalLight('#ffb0d8', 1.1); r.position.set(4, 1, -4); s.add(k, r);
+  s.updateMatrixWorld(true); const b = new T.Box3().setFromObject(g, true), c = b.getCenter(new T.Vector3()), z = b.getSize(new T.Vector3()), h = Math.max(z.x, z.y) / 2 * pad;
+  const cam = new T.OrthographicCamera(-h, h, h, -h, .1, 50); cam.position.set(c.x, c.y, c.z + 20); R.render(s, cam);
+  const cv = document.createElement('canvas'); cv.width = cv.height = size; const x = cv.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(R.domElement, 0, 0, size, size); return cv.toDataURL('image/webp', .9);
+};
+window.icon = async z => { const c = document.createElement('canvas'); c.width = c.height = z; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, z); g.addColorStop(0, '#4db8f0'); g.addColorStop(1, '#b4e6fb'); x.fillStyle = g; x.fillRect(0, 0, z, z); const i = new Image(); i.src = shot('kucing', 480); await i.decode(); x.imageSmoothingQuality = 'high'; x.drawImage(i, z * .15, z * .13, z * .7, z * .7); return c.toDataURL('image/png'); };
+// Gambar pulau untuk peta level dan pengganti jika WebGL tiada.
+const host = document.createElement('div'); host.style.cssText = 'width:720px;height:560px'; document.body.append(host);
+const w = create(host, null, true);
+window.island = b => { w.set({ ses: 'petang', biome: b, av: 'kucing', hat: '', n: 0, total: 5, full: false, key: 'x' + b }); return w.shot(); };
+window.ready = 1;
+</script>
