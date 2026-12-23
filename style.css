@@ -164,6 +164,10 @@ header{margin-bottom:14px}#nav{width:50px;height:46px;min-height:46px}
 #drawer nav{gap:2px}#drawer nav button{background:none;box-shadow:none;padding:6px 8px;min-height:52px;border-radius:14px;font-size:17px;transform:none}#drawer nav button:active,#drawer nav button:hover{background:var(--soft)}#drawer nav img{width:38px;height:38px}
 #drawer nav h3{margin:12px 0 4px;padding:16px 8px 0;border-top:2px solid var(--soft);font-size:17px;color:var(--mut)}#drawer nav h3 img{width:24px;height:24px}
 .up h2:first-child{font-size:32px}
+/* peperiksaan */
+.marks{display:grid;gap:12px;margin-top:16px}.marks div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px}.marks .bar{grid-column:1/3;height:12px}.marks span:first-child{overflow-wrap:anywhere}.marks b,.bulan b{font-weight:800}
+h4{font-size:17px;font-weight:800;margin:24px 0 4px}.bulan{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;border-top:2px solid var(--soft);min-height:52px}.bulan small{display:block;color:var(--mut);font-size:15px}
+.mk{display:grid;grid-template-columns:minmax(0,1fr) 88px 40px;gap:8px;align-items:center}.mk button{color:var(--mut);display:grid;place-items:center;margin-top:5px}.mk svg{width:18px;height:18px}.mk input[type]{padding:8px 12px}
 @media(min-width:660px){#app{padding:24px 24px 56px}.bars{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;margin-bottom:14px}.hud{margin:0}.main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 20px;align-items:start}#list{grid-area:1/2/3/3}.stage{margin:0}#scene{height:clamp(280px,38vw,440px)}}
 @media(max-width:659px) and (min-height:720px){.main .stage{position:sticky;top:0;z-index:2;background:var(--b)}.main .stage::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;background:linear-gradient(var(--b),#fff0);pointer-events:none}.main #scene{height:31vh}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}

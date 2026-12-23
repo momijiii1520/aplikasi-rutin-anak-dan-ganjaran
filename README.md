@@ -6,6 +6,7 @@ Setiap ✅ memberi 10 bintang. Bintang menaikkan level (10 level, 5 pulau) dan m
 
 - **Hari berturut-turut:** setiap 7 hari penuh memberi 100 bintang bonus.
 - **Hadiah besar:** ibu bapa tetapkan harga dalam bintang. Menebus tidak menurunkan level.
+- **Peperiksaan:** markah bulanan anak sekolah rendah. Hadiah besar mereka ikut purata; anak tadika guna bintang.
 - **Permainan:** tangkap bintang, padan gambar, kira buah, susun hijaiyah. Tahap ikut umur.
 - **Waktu solat:** waktu JAKIM melalui [waktusolat.app](https://waktusolat.app), disimpan sebulan untuk kegunaan tanpa internet.
 
