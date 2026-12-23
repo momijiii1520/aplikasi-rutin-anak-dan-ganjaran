@@ -15,7 +15,7 @@ Tiada proses build. Untuk cuba di komputer: `python3 -m http.server`, kemudian b
 - `zon.js`: zon waktu solat JAKIM
 - `world.js`, `models.js`: pulau dan model 3D (three.js dalam `vendor/`)
 - `art/`, `icons/`: gambar yang dijana daripada model 3D dengan `node tools/render-art.js`
-- `manifest.webmanifest`, `sw.js`: PWA. Naikkan versi `CACHE` dalam `sw.js` setiap kali fail berubah.
+- `manifest.webmanifest`, `sw.js`: PWA. Wajib naikkan versi `CACHE` dalam `sw.js` setiap kali fail berubah, kalau tidak phone kekal pada versi lama.
 
 ## Deploy ke GitHub Pages
 
