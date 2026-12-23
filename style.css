@@ -80,7 +80,7 @@ dialog::backdrop{background:#1b0f35c9}
 #sheet>div{padding:18px 16px 24px}
 .top{display:flex;align-items:center;gap:10px;margin-bottom:14px}.top h2{flex:1}
 .top .toy{--c:var(--soft)}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}.tabs button{--c:var(--soft);padding:6px 2px}.tabs [aria-pressed=true]{--c:var(--gold);--e:var(--gold2);color:#4a2700}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(54px,1fr));gap:6px;margin-bottom:20px}.tabs button{--c:var(--soft);padding:6px 0;font-size:15px}.tabs [aria-pressed=true]{--c:var(--gold);--e:var(--gold2);color:#4a2700}
 .row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:2px solid var(--soft)}
 .row>img{width:50px;height:50px}.row .av{width:52px;height:52px;margin:0}.row small{display:block;color:var(--mut);font-size:14px}.row strong{line-height:1.15;overflow-wrap:anywhere;font-weight:800}.row span{display:flex}.row span button{padding:0 10px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 form{display:grid;gap:16px}label,legend{font-weight:800}
@@ -164,6 +164,8 @@ header{margin-bottom:14px}#nav{width:50px;height:46px;min-height:46px}
 #drawer nav{gap:2px}#drawer nav button{background:none;box-shadow:none;padding:6px 8px;min-height:52px;border-radius:14px;font-size:17px;transform:none}#drawer nav button:active,#drawer nav button:hover{background:var(--soft)}#drawer nav img{width:38px;height:38px}
 #drawer nav h3{margin:12px 0 4px;padding:16px 8px 0;border-top:2px solid var(--soft);font-size:17px;color:var(--mut)}#drawer nav h3 img{width:24px;height:24px}
 .up h2:first-child{font-size:32px}
+/* backup */
+.bk{margin-bottom:26px}.bk .key{margin:4px 0 12px}.pick.wide{display:grid;place-items:center;--c:var(--soft)}.dua{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dua .toy{--c:var(--soft)}.msg{background:var(--soft);border-radius:14px;padding:10px 14px;margin-bottom:18px}.msg:empty{display:none}
 /* peperiksaan */
 .marks{display:grid;gap:12px;margin-top:16px}.marks div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px}.marks .bar{grid-column:1/3;height:12px}.marks span:first-child{overflow-wrap:anywhere}.marks b,.bulan b{font-weight:800}
 h4{font-size:17px;font-weight:800;margin:24px 0 4px}.bulan{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;border-top:2px solid var(--soft);min-height:52px}.bulan small{display:block;color:var(--mut);font-size:15px}

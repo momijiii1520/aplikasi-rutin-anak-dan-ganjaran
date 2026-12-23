@@ -1,7 +1,7 @@
 // Semua fail dari simpanan. WAJIB naikkan versi CACHE bila mana-mana fail berubah; app muat semula sendiri selepas versi baharu siap.
-const CACHE = 'rutin-anak-v6';
+const CACHE = 'rutin-anak-v7';
 const FILES = ['./', 'style.css', 'zon.js', 'app.js', 'world.js', 'models.js', 'vendor/three.module.min.js', 'vendor/three.core.min.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
-  ...('aiskrim api arnab baju basikal beg beruang bintang buku coklat epal game gigi hadiah kad katak katil kek kucing kunci lencana-0 lencana-1 lencana-2 lencana-3 lencana-4 lencana-tutup mainan makan malam mandi oren pagi penguin pensil periksa petang peti peti-buka piala pisang pulau-0 pulau-1 pulau-2 pulau-3 pulau-4 roda solat strawberi taman tidur topi-antena topi-koboi topi-mahkota topi-parti topi-reben tv').split(' ').map(n => `art/${n}.webp`)];
+  ...('aiskrim api arnab baju basikal beg beruang bintang buku coklat epal game gigi hadiah kad katak katil kek kucing kunci lencana-0 lencana-1 lencana-2 lencana-3 lencana-4 lencana-tutup mainan makan malam mandi oren pagi penguin pensil periksa petang peti peti-buka piala pisang pulau-0 pulau-1 pulau-2 pulau-3 pulau-4 roda simpan solat strawberi taman tidur topi-antena topi-koboi topi-mahkota topi-parti topi-reben tv').split(' ').map(n => `art/${n}.webp`)];
 const FONTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', e => {
