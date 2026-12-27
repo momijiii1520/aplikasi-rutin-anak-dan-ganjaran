@@ -34,6 +34,7 @@ export function create(host, onTap, bare) {
   Object.assign(key.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 1, far: 30 }); scene.add(hemi, key, fill);
   let land, sky, stones = new T.Group(), hero, box = chest(), S = {}, spots = [], cur = 0, hop = null, open = 0, jump = 0, floaters = [], raf = 0, last = 0, t = 0, seen = true;
   box.position.set(3.05, 1.5, -1.75); box.rotation.y = -.35; box.scale.setScalar(.92); scene.add(stones, box);
+  const flag = star('#ffc21f', [3.05, 2.35, -1.75], .62); scene.add(flag); // ganti peti bila hadiah hari ini dah diambil
   const N = 90, conf = new T.InstancedMesh(new T.BoxGeometry(.13, .02, .2), new T.MeshStandardMaterial({ roughness: .5 }), N), cp = [], d = new T.Object3D(); conf.frustumCulled = false; conf.visible = false; scene.add(conf);
   ['#ff4f6d', '#ffc21f', '#3fc1ff', '#7e57f2', '#4fe08a'].forEach((c, j) => { for (let i = j; i < N; i += 5) conf.setColorAt(i, new T.Color(c)); });
   const free = o => o?.traverse(m => m.geometry && !m.geometry.userData.keep && m.geometry.type != 'SphereGeometry' && m.geometry.dispose());
@@ -84,7 +85,7 @@ export function create(host, onTap, bare) {
     } else { hero.rotation.y += ((S.full ? .35 : -.12 + Math.sin(t * .8) * .2) - hero.rotation.y) * .08; if (S.full) { const k = t * 1.7 % 1; y = Math.max(0, Math.sin(k * Math.PI)) * .42; } }
     if (jump > 0) { jump = Math.max(0, jump - dt / .6); y += Math.sin((1 - jump) * Math.PI) * 1; if (!S.full) hero.rotation.y += dt * 10.4; }
     hero.position.y += y; hero.scale.set(.82 / Math.sqrt(sq), .82 * sq, .82 / Math.sqrt(sq)); hero.getObjectByName('head').rotation.z = Math.sin(t * 2.1) * .06;
-    const want = S.full && cur == goal && !hop ? 1 : 0; open += (want - open) * .1; lid(); if (!want) box.rotation.z = Math.sin(t * 9) * .035 * Math.max(0, Math.sin(t * 1.3) - .6) * 2.5; else box.rotation.z = 0;
+    const want = S.box == 2 ? 1 : 0; flag.rotation.y = Math.sin(t * 1.2) * .5; open += (want - open) * .1; lid(); if (!want) box.rotation.z = Math.sin(t * 9) * .035 * Math.max(0, Math.sin(t * 1.3) - .6) * 2.5; else box.rotation.z = 0;
     floaters.forEach((o, i) => { o.position.y = o.userData.y + Math.sin(t * .7 + i) * .1; o.position.x = o.userData.x + Math.sin(t * .25 + i * 2) * o.userData.a; });
     if (conf.visible) { let live = 0; cp.forEach((c, i) => { c.v[1] -= 7 * dt; if (c.v[1] < -2) c.v[1] = -2; c.p.forEach((_, j) => c.p[j] += c.v[j] * dt); c.v[0] *= .985; c.v[2] *= .985; d.position.set(...c.p); d.rotation.set(t * 5 + c.r, c.r, t * 4 + c.r); d.scale.setScalar(1); d.updateMatrix(); conf.setMatrixAt(i, d.matrix); if (c.p[1] > -5) live = 1; }); conf.instanceMatrix.needsUpdate = true; if (!live) conf.visible = false; }
     look(Math.sin(t * .22) * .09); draw(); hero.position.y -= y; go();
@@ -96,10 +97,10 @@ export function create(host, onTap, bare) {
   cv.addEventListener('click', () => { if (!jump) { jump = 1; onTap?.(); } });
   return {
     set(n) {
-      const o = S; S = n; if (o.ses != n.ses || o.biome != n.biome) build(n.ses, n.biome);
+      const o = S; S = n; box.visible = n.box !== 0; flag.visible = !box.visible; if (o.ses != n.ses || o.biome != n.biome) build(n.ses, n.biome);
       if (o.av != n.av || o.hat != n.hat) { const p = hero?.position.clone(), r = hero?.rotation.y || 0; if (hero) { scene.remove(hero); free(hero); } hero = critter(n.av, n.hat); hero.scale.setScalar(.82); hero.rotation.y = r; if (p) hero.position.copy(p); scene.add(hero); }
-      if (o.key != n.key || o.total != n.total || o.ses != n.ses || o.biome != n.biome) { hop = null; cur = Math.min(n.n, Math.max(1, n.total)); open = n.full ? 1 : 0; conf.visible = false; lay(); stand(); lid(); } else if (o.n != n.n) paint();
-      if (calm) { hop = null; cur = Math.min(n.n, spots.length - 1); open = n.full ? 1 : 0; stand(); lid(); }
+      if (o.key != n.key || o.total != n.total || o.ses != n.ses || o.biome != n.biome) { hop = null; cur = Math.min(n.n, Math.max(1, n.total)); open = n.box == 2 ? 1 : 0; conf.visible = false; lay(); stand(); lid(); } else if (o.n != n.n) paint();
+      if (calm) { hop = null; cur = Math.min(n.n, spots.length - 1); open = n.box == 2 ? 1 : 0; stand(); lid(); }
       if (bare) hero.visible = stones.visible = false;
       size(); if (!bare) go();
     },

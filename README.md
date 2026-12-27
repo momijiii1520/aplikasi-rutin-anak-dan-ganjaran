@@ -1,6 +1,6 @@
 # Rutin Anak Hebat
 
-App rutin harian anak-anak dari Subuh sampai tidur. Setiap ✅ menggerakkan watak anak ke peti harta; bila semua siap, anak main permainan pendek dan pilih ganjaran.
+App rutin harian anak-anak dari Subuh sampai tidur. Setiap ✅ menggerakkan watak anak ke peti harta; bila semua rutin pagi, Solat Zohor dan makan tengah hari siap, anak main permainan pendek dan pilih satu hadiah harian. Rutin yang dikira boleh diubah oleh ibu bapa.
 
 Setiap ✅ memberi 10 bintang. Bintang menaikkan level (10 level, 5 pulau) dan membuka topi untuk watak.
 
